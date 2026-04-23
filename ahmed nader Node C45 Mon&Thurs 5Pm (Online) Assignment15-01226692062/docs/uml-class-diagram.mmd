@@ -1,0 +1,53 @@
+classDiagram
+    class User {
+        +id: number
+        #name: string
+        -email: string
+        -password: string
+        #phone: string
+        -age: number
+        -noteBooks: NoteBook[]
+        +addNoteBook(noteBook: NoteBook) void
+        +removeNoteBook(noteBookId: number) boolean
+        +getNoteBooks() NoteBook[]
+        +getEmail() string
+        +getAge() number
+        +displayInfo() void
+    }
+
+    class Admin {
+        +manageNotes(noteBook: NoteBook, action: "add", payload: AddNotePayload) Note
+        +manageNotes(noteBook: NoteBook, action: "remove", payload: RemoveNotePayload) boolean
+    }
+
+    class Note {
+        +id: number
+        +title: string
+        +content: string
+        +userId: number
+        -author: User
+        +getAuthor() User
+        +preview() string
+    }
+
+    class NoteBook {
+        +id: number
+        +name: string
+        -notes: Note[]
+        -nextNoteId: number
+        +addNote(title: string, content: string, author: User) Note
+        +removeNote(noteId: number) boolean
+        +getNotes() Note[]
+    }
+
+    class Storage~T~ {
+        -items: T[]
+        +addItem(item: T) void
+        +removeItem(item: T) void
+        +getAllItems() T[]
+    }
+
+    User <|-- Admin : Inheritance
+    User o-- "0..*" NoteBook : Aggregation
+    NoteBook *-- "0..*" Note : Composition
+    Note --> User : Association (author)
